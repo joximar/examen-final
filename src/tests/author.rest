@@ -1,11 +1,31 @@
 @url = http://localhost:3000
 
-GET {{ url }} HTTP/1.1
-###
-
 GET {{ url }}/authors HTTP/1.1
 ###
 
-GET {{ url }}/authors/A1 HTTP/1.1
+GET {{ url }}/authors/A8 HTTP/1.1
+###
+
+POST {{ url }}/authors HTTP/1.1
+Content-Type: application/json
+
+{
+    "id": "A4",
+    "name": "New Author",
+    "isActive": true
+}
+###
+
+PUT {{ url }}/authors/A1 HTTP/1.1
+Content-Type: application/json
+
+{    
+    "name": "Henry",
+    "isActive": false
+}
+###
+
+
+DELETE {{ url }}/authors/A3 HTTP/1.1
 
 
