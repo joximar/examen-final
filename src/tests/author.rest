@@ -3,7 +3,7 @@
 GET {{ url }}/authors HTTP/1.1
 ###
 
-GET {{ url }}/authors/A8 HTTP/1.1
+GET {{ url }}/authors/A2 HTTP/1.1
 ###
 
 POST {{ url }}/authors HTTP/1.1
