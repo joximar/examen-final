@@ -10,13 +10,13 @@ POST {{ url }}/authors HTTP/1.1
 Content-Type: application/json
 
 {
-    "id": "A4",
+    "id": "A5",
     "name": "New Author",
     "isActive": true
 }
 ###
 
-PUT {{ url }}/authors/A1 HTTP/1.1
+PUT {{ url }}/authors/A51 HTTP/1.1
 Content-Type: application/json
 
 {    

@@ -1,93 +1,83 @@
 import { Request, Response } from "express";
-import { authors } from "../database/db.js";
+import { AuthorService } from "../services/author.service.js";
 
 class AuthorController {
 
+    private service: AuthorService;
+
+    constructor() {
+        this.service = new AuthorService();
+    }
+
     // Devuelve la lista de autores
     async getAll(req: Request, res: Response) {
-        res.json(authors);
+        try {
+            const data = await this.service.getAll()
+            res.status(200).json(data);
+        } catch (error: any) {
+            res.status(500).json(error.message);
+        }
     }
 
     // Devuelve un autor segun su id
-    getById(req: Request, res: Response) {
+    async getById(req: Request, res: Response) {
 
-        // Recuperamos el id desde el parametro :id
-        const id = req.params.id;
+        try {
+            // Recuperamos el id desde el parametro :id
+            const id = req.params.id;
 
-        // Buscamos el autor por su id
-        const author = authors.find(item => item.id === id);
+            // Buscamos el autor por su id
+            const author = await this.service.getById(id);
 
-        // Validamos si el autor existe
-        if (author)
-            res.json(author);
-        else
-            res.status(404).send('Autor no encontrado');
+            res.status(200).json(author);
+        } catch (error: any) {
+            if (error.message === 'Autor no encontrado')
+                res.status(404).json(error.message)
+            else
+                res.status(400).json(error.message)
+        }
     }
 
     // Inserta un nuevo usuario
-    create(req: Request, res: Response) {
+    async create(req: Request, res: Response) {
+        try {
+            const newAuthor = await this.service.create(req.body)
 
-        // Recuperamos el nuevo autor desde el cuerpo de la petición
-        const newAuthor = req.body;
-
-        // Validamos
-        if (!newAuthor.name) {
-            res.status(400).send('El nombre del autor es obligatorio');
-            return;
+            res.status(201).json(newAuthor);
+        } catch (error: any) {
+            res.status(500).json({ message: error.message });
         }
-
-        // Agregamos el nuevo autor a la lista
-        authors.push(newAuthor);
-
-        // Respondemos con el nuevo autor creado
-        res.status(201).json(newAuthor);
     }
 
     // Actualiza a un usuario
-    update(req: Request, res: Response) {
-        // Recuperamos el id desde la url
-        const id = req.params.id;
+    async update(req: Request, res: Response) {
+        try {
+            // Recuperamos el id desde la url
+            const id = req.params.id;
 
-        // Buscamos el indice del autor por su id
-        const index = authors.findIndex(item => item.id === id);
+            // Buscamos al autor 
+            const author = await this.service.update(id, req.body);
 
-        // Validamos si el autor existe
-        if (index === -1) {
-            res.status(404).send('Autor no encontrado');
-            return;
+            // Respondemos con el autor actulizado
+            res.status(200).json(author);
+        } catch (error: any) {
+            if (error.message === 'Autor no encontrado')
+                res.status(404).json(error.message)
+            else
+                res.status(400).json(error.message)
         }
-
-        // Recuperamos los datos del autor
-        const { name, isActive } = req.body; // (desestructuración)
-
-        // Actualizamos los datos del autor    
-        authors[index].name = name;
-        authors[index].isActive = isActive;
-
-        // Respondemos con el autor actulizado
-        res.json(authors[index]);
     }
 
     // Elimina usuaio
-    delete(req: Request, res: Response) {
+    async delete(req: Request, res: Response) {
 
         // Recuperamos el id desde la url
         const id = req.params.id;
 
-        // Buscamos el indice del autor por su id
-        const index = authors.findIndex(item => item.id === id);
-
-        // Validamos si el autor existe
-        if (index === -1) {
-            res.status(404).send('Autor no encontrado');
-            return;
-        }
-
-        // Eliminamos el autor
-        authors.splice(index, 1);
+        await this.service.delete(id);
 
         // Respondemos con el autor actulizado
-        res.status(204).send('Autor eliminado');
+        res.status(204).json('Autor eliminado');
     }
 
 }
