@@ -1,0 +1,39 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+model users {
+  id      String   @id @default(auto()) @map("_id") @db.ObjectId
+  name    String
+  email   String   @unique
+  status  Boolean
+  habits  habits[]
+}
+
+model habits {
+  id          String           @id @default(auto()) @map("_id") @db.ObjectId
+  name        String
+  description String?
+  status      Boolean
+  user_id     String           @db.ObjectId
+  users       users            @relation(fields: [user_id], references: [id])
+  habitrecords habitrecords[]
+}
+
+model habitrecords {
+  id         String   @id @default(auto()) @map("_id") @db.ObjectId
+  habits_id  String   @db.ObjectId
+  createdAt DateTime @default(now())
+  habits     habits   @relation(fields: [habits_id], references: [id])
+}

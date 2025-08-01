@@ -1,0 +1,17 @@
+@url = http://localhost:3000
+
+POST {{url}}/authentication/register HTTP/1.1
+Content-Type: application/json
+
+{
+    "name" : "Miguel2",
+    "email": "miguel@gmail.com",
+    "status":true
+}
+###
+POST {{url}}/authentication/login HTTP/1.1
+Content-Type: application/json
+
+{    
+    "email": "miguel@gmail.com"
+}

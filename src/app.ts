@@ -1,18 +1,24 @@
-import express, { Request, Response } from 'express';
-import authorsRouter from './routes/authors.router.js';
+import express from 'express';
+import { configEnv } from './config/environment.js';
+import UserRouter from './routes/user.router.js';
+import HabitsRouter from './routes/habits.router.js';
+import HabitsRecordRouter from './routes/habitrecord.router.js';
+import AuthenticationRouter from './routes/authentication.router.js';
 
 const app = express();
 
-const HOST = 'localhost';
-const PORT = 3000;
+
 
 // Middleware para parsear el cuerpo de las peticiones como JSON
 app.use(express.json());
 
 // Middleware para configurar el ruteo
-app.use('/authors', authorsRouter);
+app.use('/users',UserRouter)
+app.use('/habits', HabitsRouter)
+app.use('/habitrecord',HabitsRecordRouter)
+app.use('/authentication', AuthenticationRouter)
 
-app.listen(PORT, HOST, () => {
-    console.log(`Servidor ejecutándose en http://${HOST}:${PORT}`);
+app.listen(configEnv.PORT, configEnv.HOST, () => {
+    console.log(`Servidor ejecutándose en http://${configEnv.HOST}:${configEnv.PORT}`);
 });
 

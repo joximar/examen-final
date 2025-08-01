@@ -1,6 +1,6 @@
-export interface IUser {
-    id: string;
-    kickname: string;
-    password: string;
-    isActive: boolean;
+export interface IUsers{
+    id : string
+    name : string
+    email : string
+    status : boolean
 }
